@@ -4,6 +4,11 @@ ini_set('display_errors', 1);
 
 session_start();
 
+if (!isset($_SESSION['admin_logged_in']) || $_SESSION['admin_logged_in'] !== true || $_SESSION['admin_role'] !== 'admin') {
+    http_response_code(403);
+    exit();
+}
+
 echo "Session check:\n";
 echo "admin_logged_in: " . (isset($_SESSION['admin_logged_in']) ? 'true' : 'false') . "\n";
 echo "admin_id: " . ($_SESSION['admin_id'] ?? 'not set') . "\n";
